@@ -1,0 +1,168 @@
+{% if product.type == 'Singelkort' %}
+  <section class="scryfall" data-card-name="{{ product.title | escape }}">
+    <h2 class="scryfall__title">Kortinfo</h2>
+    <div class="scryfall__content" aria-live="polite">
+      <p class="scryfall__status">Hämtar kortinfo från Scryfall…</p>
+    </div>
+  </section>
+
+  <script>
+    (() => {
+      const root = document.querySelector('.scryfall');
+      if (!root) return;
+
+      const content = root.querySelector('.scryfall__content');
+      const cardName = root.dataset.cardName;
+
+      const formats = {
+        standard: 'Standard',
+        pioneer: 'Pioneer',
+        modern: 'Modern',
+        legacy: 'Legacy',
+        commander: 'Commander'
+      };
+
+      const escapeHtml = (text = '') =>
+        String(text)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+
+      const showError = () => {
+        content.innerHTML =
+          '<p class="scryfall__status">Kunde inte hämta kortinfo just nu.</p>';
+      };
+
+      const render = (card) => {
+        const face = card.card_faces ? card.card_faces[0] : card;
+        const image = card.image_uris?.normal ?? face.image_uris?.normal;
+        const manaCost = card.mana_cost ?? face.mana_cost ?? '';
+        const oracleText = card.oracle_text ??
+          card.card_faces?.map((f) => f.oracle_text).join('\n\n') ?? '';
+        const price = card.prices?.eur
+          ? `${card.prices.eur} €`
+          : card.prices?.usd
+          ? `$${card.prices.usd}`
+          : 'Inget marknadspris';
+
+        const legalityList = Object.entries(formats)
+          .map(([key, label]) => {
+            const isLegal = card.legalities?.[key] === 'legal';
+            return `<li class="${isLegal ? 'is-legal' : 'not-legal'}">
+                      ${label}: ${isLegal ? 'Lagligt' : 'Ej lagligt'}
+                    </li>`;
+          })
+          .join('');
+
+        content.innerHTML = `
+          <div class="scryfall__grid">
+            ${image ? `<img class="scryfall__image" src="${escapeHtml(image)}" alt="${escapeHtml(card.name)}" loading="lazy">` : ''}
+            <div class="scryfall__info">
+              <h3>${escapeHtml(card.name)} <span class="scryfall__mana">${escapeHtml(manaCost)}</span></h3>
+              <p class="scryfall__type">${escapeHtml(card.type_line)}</p>
+              <p class="scryfall__oracle">${escapeHtml(oracleText)}</p>
+              <p><strong>Set:</strong> ${escapeHtml(card.set_name)}</p>
+              <p><strong>Marknadspris:</strong> ${escapeHtml(price)}</p>
+              <h4>Format</h4>
+              <ul class="scryfall__legal">${legalityList}</ul>
+              <a class="scryfall__link" href="${escapeHtml(card.scryfall_uri)}" target="_blank" rel="noopener">
+                Visa på Scryfall ↗
+              </a>
+            </div>
+          </div>
+        `;
+      };
+
+      fetch(`https://api.scryfall.com/cards/named?fuzzy=${encodeURIComponent(cardName)}`, {
+        headers: { Accept: 'application/json' }
+      })
+        .then((res) => {
+          if (!res.ok) throw new Error('Kortet hittades inte');
+          return res.json();
+        })
+        .then(render)
+        .catch(showError);
+    })();
+  </script>
+{% endif %}
+
+{% stylesheet %}
+  .scryfall {
+    max-width: 1000px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background: #14102a;
+    color: #f5f0e6;
+    border-radius: 12px;
+  }
+
+  .scryfall__title {
+    margin-top: 0;
+    color: #c9a227;
+  }
+
+  .scryfall__grid {
+    display: grid;
+    grid-template-columns: minmax(200px, 300px) 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .scryfall__image {
+    width: 100%;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+
+  .scryfall__mana {
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  .scryfall__type {
+    font-style: italic;
+    opacity: 0.85;
+  }
+
+  .scryfall__oracle {
+    white-space: pre-line;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 1rem;
+    border-radius: 8px;
+  }
+
+  .scryfall__legal {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .scryfall__legal li {
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+  }
+
+  .is-legal { background: #2e8b57; }
+  .not-legal { background: #5a5a5a; }
+
+  .scryfall__link {
+    color: #c9a227;
+  }
+
+  @media (max-width: 700px) {
+    .scryfall__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Scryfall kortinfo",
+  "settings": []
+}
+{% endschema %}

@@ -1,4 +1,6 @@
-{% if product.type == 'Singelkort' %}
+{% assign product_type = product.type | downcase %}
+
+{% if product_type == 'singelkort' %}
   <section class="scryfall" data-card-name="{{ product.title | escape }}">
     <h2 class="scryfall__title">Kortinfo</h2>
     <div class="scryfall__content" aria-live="polite">

@@ -3,7 +3,14 @@
     "hero": {
       "type": "hero",
       "settings": {}
+    },
+    "product_grid": {
+      "type": "product-grid",
+      "settings": {
+        "heading": "Populärt just nu",
+        "products_to_show": 8
+      }
     }
   },
-  "order": ["hero"]
+  "order": ["hero", "product_grid"]
 }

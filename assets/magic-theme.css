@@ -1,0 +1,161 @@
+/* Magic Shop – globalt tema */
+
+:root {
+  --magic-bg: #1e2547;
+  --magic-surface: #14102a;
+  --magic-surface-light: #2a3260;
+  --magic-text: #ece9f5;
+  --magic-muted: #b8b4cc;
+  --magic-gold: #c9a227;
+  --magic-gold-hover: #dbb43a;
+  --magic-radius: 8px;
+  --magic-content-width: 1152px;
+}
+
+/* Bas */
+
+body {
+  background: var(--magic-bg);
+  color: var(--magic-text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--magic-text);
+}
+
+/* Full bredd – låter element gå kant i kant trots Skeletons mittkolumn */
+
+header,
+.mtg-hero {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  box-sizing: border-box;
+}
+
+/* Header */
+
+header {
+  background: var(--magic-surface);
+  border-bottom: 1px solid rgba(201, 162, 39, 0.35);
+  color: var(--magic-text);
+  padding-left: max(1.5rem, calc((100vw - var(--magic-content-width)) / 2));
+  padding-right: max(1.5rem, calc((100vw - var(--magic-content-width)) / 2));
+}
+
+/* Loggan och länkar i headern – Skeleton sätter egen färg, så vi tvingar vår */
+header a,
+header a *,
+header h1,
+header h2 {
+  color: var(--magic-text) !important;
+  text-decoration: none;
+}
+
+header a:hover {
+  color: var(--magic-gold) !important;
+}
+
+header svg {
+  color: var(--magic-text);
+}
+
+/* Innehåll */
+
+main {
+  min-height: 60vh;
+}
+
+/* Sections med margin: auto krymper i Skeletons grid – låt dem fylla bredden */
+.product-grid,
+.scryfall {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Knappar */
+
+button,
+input[type='submit'],
+.shopify-payment-button__button--unbranded {
+  background: var(--magic-gold) !important;
+  color: var(--magic-surface) !important;
+  border: none !important;
+  border-radius: var(--magic-radius) !important;
+  padding: 0.7rem 1.4rem !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+button:hover,
+input[type='submit']:hover,
+.shopify-payment-button__button--unbranded:hover {
+  background: var(--magic-gold-hover) !important;
+  transform: translateY(-1px);
+}
+
+/* Formulär */
+
+input[type='number'],
+input[type='text'],
+input[type='email'],
+select {
+  background: var(--magic-surface-light);
+  color: var(--magic-text);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--magic-radius);
+  padding: 0.6rem 0.8rem;
+  font-size: 1rem;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--magic-gold);
+  outline-offset: 2px;
+}
+
+/* Varukorg */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td,
+th {
+  padding: 1rem 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  vertical-align: middle;
+}
+
+td img {
+  max-width: 90px;
+  height: auto;
+  border-radius: 6px;
+}
+
+/* Footer */
+
+footer {
+  color: var(--magic-muted);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 3rem;
+}
+
+footer a,
+footer a * {
+  color: var(--magic-muted) !important;
+}
+
+footer a:hover {
+  color: var(--magic-gold) !important;
+}

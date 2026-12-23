@@ -1,0 +1,153 @@
+<section class="product-grid">
+  <div class="product-grid__header">
+    <h2 class="product-grid__heading">{{ section.settings.heading }}</h2>
+    <a class="product-grid__all" href="{{ routes.all_products_collection_url }}">
+      Visa alla →
+    </a>
+  </div>
+
+  <div class="product-grid__list">
+    {% for product in collections.all.products limit: section.settings.products_to_show %}
+      <a class="product-card" href="{{ product.url }}">
+        <div class="product-card__image">
+          {% if product.featured_media %}
+            {{
+              product.featured_media
+              | image_url: width: 500
+              | image_tag: loading: 'lazy', alt: product.title
+            }}
+          {% endif %}
+        </div>
+
+        <div class="product-card__info">
+          {% if product.type != blank %}
+            <span class="product-card__type">{{ product.type | capitalize }}</span>
+          {% endif %}
+          <h3 class="product-card__title">{{ product.title }}</h3>
+          <p class="product-card__price">
+            {% if product.available %}
+              {{ product.price | money }}
+            {% else %}
+              Slutsåld
+            {% endif %}
+          </p>
+        </div>
+      </a>
+    {% else %}
+      <p>Inga produkter ännu.</p>
+    {% endfor %}
+  </div>
+</section>
+
+{% stylesheet %}
+  .product-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+  }
+
+  .product-grid__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 2rem;
+  }
+
+  .product-grid__heading {
+    font-size: 2rem;
+    margin: 0;
+  }
+
+  .product-grid__all {
+    color: #c9a227;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .product-grid__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    background: #14102a;
+    color: #f5f0e6;
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(20, 16, 42, 0.35);
+  }
+
+  .product-card__image {
+    aspect-ratio: 3 / 4;
+    background: #0e0b1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .product-card__image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+
+  .product-card__info {
+    padding: 1rem 1.2rem 1.4rem;
+  }
+
+  .product-card__type {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #c9a227;
+  }
+
+  .product-card__title {
+    font-size: 1.1rem;
+    margin: 0.3rem 0 0.5rem;
+  }
+
+  .product-card__price {
+    margin: 0;
+    font-weight: 700;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Produktgaller",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Rubrik",
+      "default": "Populärt just nu"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Antal produkter",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "Produktgaller"
+    }
+  ]
+}
+{% endschema %}
